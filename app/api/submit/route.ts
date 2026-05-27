@@ -12,10 +12,9 @@ function generateConfirmationId() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-
     const { code, teamName, projectTitle, applicationRef, leadEmail, pdfUrl } = body;
 
-    // Verify code server-side (defense in depth)
+    // Server-side code verification — cannot be bypassed from the client
     const rawCodes = process.env.SUBMISSION_CODES;
     if (rawCodes) {
       const validCodes = rawCodes.split(",").map((c) => c.trim().toUpperCase());
@@ -34,7 +33,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[submit]", err);
     return NextResponse.json(
-      { message: "Submission failed. Please try again or contact info@gouni.edu.ng" },
+      { message: "Submission failed. Please try again or contact dicom@gouni.edu.ng" },
       { status: 500 }
     );
   }

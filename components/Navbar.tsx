@@ -92,20 +92,12 @@ export default function Navbar() {
             {/* Actions */}
             <div className="flex items-center gap-2">
               <ThemeToggle />
-              {/* <Button
+              <Button
                 size="sm"
-                variant="outline"
                 className="hidden md:flex"
                 onClick={() => handleNavClick("#submit")}
               >
                 Submit Work
-              </Button> */}
-              <Button
-                size="sm"
-                className="hidden md:flex"
-                onClick={() => handleNavClick("#apply")}
-              >
-                Apply Now
               </Button>
 
               {/* Mobile menu button */}
@@ -157,11 +149,8 @@ export default function Navbar() {
                   </motion.a>
                 ))}
                 <div className="pt-4 flex flex-col gap-2 border-t border-border">
-                  {/* <Button variant="outline" onClick={() => handleNavClick("#submit")}>
+                  <Button onClick={() => handleNavClick("#submit")}>
                     Submit Work
-                  </Button> */}
-                  <Button onClick={() => handleNavClick("#apply")}>
-                    Apply Now
                   </Button>
                 </div>
               </div>

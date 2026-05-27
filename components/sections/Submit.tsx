@@ -105,10 +105,6 @@ export default function Submit() {
       setErrorMsg("Please paste your Google Drive link.");
       return;
     }
-    if (form.applicationRef.trim().toUpperCase() !== form.code.trim().toUpperCase()) {
-      setErrorMsg("Application Reference ID does not match your submission code. Please check and correct it.");
-      return;
-    }
     if (!form.wordCountConfirmed || !form.declarationsAgreed) {
       setErrorMsg("Please confirm all declarations.");
       return;
@@ -118,7 +114,6 @@ export default function Submit() {
     setErrorMsg("");
 
     try {
-      // Validate server-side (code re-verification + generate confirmation ID)
       const res = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -137,16 +132,12 @@ export default function Submit() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Submission failed.");
 
-      const id = data.confirmationId || "FM2026-XXXXXXXX";
-      setConfirmationId(id);
+      const id = data.confirmationId;
 
-      // Notify via Web3Forms from the browser (free tier requires client-side calls)
+      // Post to Web3Forms from the browser — same pattern as Apply.tsx
       const w3fKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-      if (!w3fKey) {
-        console.warn("[Web3Forms] NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not set — notification skipped.");
-      } else {
-        const timestamp =
-          new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " WAT";
+      if (w3fKey) {
+        const timestamp = new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " WAT";
         const fd = new FormData();
         fd.append("access_key", w3fKey);
         fd.append("subject", `[TF2026 SUBMISSION] ${form.teamName} — "${form.projectTitle}" (${id})`);
@@ -159,13 +150,15 @@ export default function Submit() {
         fd.append("Project Title", form.projectTitle);
         fd.append("Application Ref", form.applicationRef);
         fd.append("Lead Email", form.leadEmail);
-        fd.append("Site Location", form.siteLocation);
+        fd.append("Site Location", form.siteLocation || "—");
         fd.append("PDF / Drive Link", form.pdfUrl);
         fd.append("AI Disclosure", form.aiDisclosure ? "Yes — disclosed in submission" : "No AI content declared");
-        fetch("https://api.web3forms.com/submit", { method: "POST", body: fd })
-          .catch((err) => console.warn("[Web3Forms]", err));
+        const w3f = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
+        const w3fData = await w3f.json();
+        if (!w3fData.success) throw new Error("Failed to record submission. Please try again.");
       }
 
+      setConfirmationId(id);
       setSubmitStatus("success");
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Submission failed. Please try again.");
@@ -186,14 +179,14 @@ export default function Submit() {
           {/* Header */}
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-primary block mb-3">
-              Step 2 of 2
+              Submission Now Open
             </span>
             <h2 className="text-4xl sm:text-5xl font-black text-foreground mb-4">
               Submit Your Work
             </h2>
             <p className="text-muted-foreground text-base max-w-xl mx-auto">
-              Only applicants who have been selected and received a unique submission code
-              may submit their final PDF portfolio link.
+              Enter the unique submission code you received after your application was approved
+              to access the submission form.
             </p>
           </div>
 

@@ -173,9 +173,9 @@ export default function Hero() {
             <Button
               size="lg"
               className="bg-white text-green-600 hover:bg-white/90 font-bold px-8 h-12 text-base shadow-xl hover:shadow-2xl transition-all hover:scale-105 rounded-full"
-              onClick={() => handleScroll("#apply")}
+              onClick={() => handleScroll("#submit")}
             >
-              Apply Now
+              Submit Now
             </Button>
             <Button
               size="lg"

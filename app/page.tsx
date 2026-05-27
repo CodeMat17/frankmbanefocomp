@@ -6,7 +6,7 @@ import Program from "@/components/sections/Program";
 import Eligibility from "@/components/sections/Eligibility";
 import Timeline from "@/components/sections/Timeline";
 import Prizes from "@/components/sections/Prizes";
-import Apply from "@/components/sections/Apply";
+// import Apply from "@/components/sections/Apply";
 import Submit from "@/components/sections/Submit";
 import FAQ from "@/components/sections/FAQ";
 import Sponsors from "@/components/sections/Sponsors";
@@ -24,8 +24,8 @@ export default function Home() {
         <Eligibility />
         <Timeline />
         <Prizes />
-        <Apply />
-        {/* <Submit /> */}
+        {/* <Apply /> */}
+        <Submit />
         <FAQ />
         <Sponsors />
       </main>

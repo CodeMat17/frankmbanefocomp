@@ -46,7 +46,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground/80 hover:text-primary-foreground transition-colors"
             >
               <Mail className="w-4 h-4" />
-              info@gouni.edu.ng
+              dicom@gouni.edu.ng
             </a>
           </div>
 

@@ -95,9 +95,9 @@ export default function Navbar() {
               <Button
                 size="sm"
                 className="hidden md:flex"
-                onClick={() => handleNavClick("#submit")}
+                onClick={() => handleNavClick("#announcement")}
               >
-                Submit Work
+                Jan 29, 2027
               </Button>
 
               {/* Mobile menu button */}
@@ -149,8 +149,8 @@ export default function Navbar() {
                   </motion.a>
                 ))}
                 <div className="pt-4 flex flex-col gap-2 border-t border-border">
-                  <Button onClick={() => handleNavClick("#submit")}>
-                    Submit Work
+                  <Button onClick={() => handleNavClick("#announcement")}>
+                    Jan 29, 2027
                   </Button>
                 </div>
               </div>

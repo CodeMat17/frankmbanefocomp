@@ -10,8 +10,7 @@ const quickLinks = [
   { label: "Eligibility", href: "#eligibility" },
   { label: "Schedule", href: "#timeline" },
   { label: "Prizes", href: "#prizes" },
-  { label: "Apply", href: "#apply" },
-  { label: "Submit", href: "#submit" },
+  { label: "Winners — Jan 29, 2027", href: "#announcement" },
 ];
 
 function handleScroll(href: string) {

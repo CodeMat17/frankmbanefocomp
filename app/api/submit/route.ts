@@ -9,7 +9,16 @@ function generateConfirmationId() {
   return result;
 }
 
+// Submissions closed on July 31, 2026. Set to false only to reopen the portal.
+const SUBMISSIONS_CLOSED = true;
+
 export async function POST(req: NextRequest) {
+  if (SUBMISSIONS_CLOSED) {
+    return NextResponse.json(
+      { message: "Submissions are closed. Winners will be announced on January 29, 2027." },
+      { status: 403 }
+    );
+  }
   try {
     const body = await req.json();
     const { code, teamName, projectTitle, applicationRef, leadEmail, pdfUrl } = body;

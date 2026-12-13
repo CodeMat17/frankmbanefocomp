@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, MapPin, Calendar, Trophy, Users } from "lucide-react";
+import { ArrowDown, Trophy, CalendarClock, Megaphone } from "lucide-react";
 
 const floatingShapes = [
   { size: 320, left: "3%", top: "8%", delay: 0, duration: 9 },
@@ -13,8 +13,7 @@ const floatingShapes = [
 
 const stats = [
   { icon: Trophy, label: "First Prize", value: "₦5M" },
-
-  { icon: Users, label: "Team Size", value: "Up to 4" },
+  { icon: CalendarClock, label: "Winners Announced", value: "Jan 29, 2027" },
 ];
 
 const titleWords = ["Tropical", "Futures", "2026"];
@@ -155,13 +154,33 @@ export default function Hero() {
           </motion.p>
 
           <motion.p
-            className="text-white/85 text-sm sm:text-base max-w-xl mx-auto mb-10"
+            className="text-white/85 text-sm sm:text-base max-w-xl mx-auto mb-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.0, duration: 0.6 }}
           >
             Crafting Zero-Carbon Cultural Habitats for the Tropics
           </motion.p>
+
+          {/* Rescheduling notice */}
+          <motion.button
+            type="button"
+            onClick={() => handleScroll("#announcement")}
+            className="group mx-auto mb-10 flex max-w-xl flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-white backdrop-blur-sm hover:bg-white/15 transition-colors"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 1.05, duration: 0.5 }}
+            whileHover={{ y: -2 }}
+          >
+            <span className="flex items-center gap-1.5 shrink-0 rounded-full px-2.5 py-0.5 text-[0.65rem] font-black uppercase tracking-widest" style={{ background: "oklch(0.80 0.17 85)", color: "oklch(0.25 0.10 148)" }}>
+              <Megaphone className="w-3 h-3" />
+              Notice
+            </span>
+            <span className="text-sm text-white/90 text-center sm:text-left">
+              Due to technical reasons, the winners announcement has been moved to{" "}
+              <strong className="text-white">January 29, 2027</strong>.
+            </span>
+          </motion.button>
 
           {/* CTA Buttons */}
           <motion.div
@@ -173,9 +192,10 @@ export default function Hero() {
             <Button
               size="lg"
               className="bg-white text-green-600 hover:bg-white/90 font-bold px-8 h-12 text-base shadow-xl hover:shadow-2xl transition-all hover:scale-105 rounded-full"
-              onClick={() => handleScroll("#submit")}
+              onClick={() => handleScroll("#announcement")}
             >
-              Submit Now
+              <CalendarClock className="w-4 h-4 mr-2" />
+              Jan 29, 2027 — Details
             </Button>
             <Button
               size="lg"

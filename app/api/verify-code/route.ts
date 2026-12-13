@@ -8,7 +8,16 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * In development (no env set): any non-empty code is accepted for testing.
  */
+// Submissions closed on July 31, 2026. Set to false only to reopen the portal.
+const SUBMISSIONS_CLOSED = true;
+
 export async function POST(req: NextRequest) {
+  if (SUBMISSIONS_CLOSED) {
+    return NextResponse.json(
+      { valid: false, message: "Submissions are closed." },
+      { status: 403 }
+    );
+  }
   try {
     const { code } = await req.json();
 

@@ -11,6 +11,14 @@ import {
 
 const faqs = [
   {
+    q: "When will the winners be announced?",
+    a: "Due to technical reasons, the winners announcement — originally planned for November / December 2026 — has been moved to Friday, January 29, 2027. The exhibition of shortlisted work and the symposium will hold on the same day at Godfrey Okoye University.",
+  },
+  {
+    q: "Can I still register or submit an entry?",
+    a: "No. Registration closed on May 15, 2026 and submissions closed on July 31, 2026. The portal is no longer accepting entries.",
+  },
+  {
     q: "Must there be an architecture student in every group?",
     a: "Yes. Every team must include at least one architecture student. The competition is design-focused, and an architecture student is required to anchor the team's design approach.",
   },
@@ -32,15 +40,15 @@ const faqs = [
   },
   {
     q: "What does the design really involve?",
-    a: "The competition challenges teams to incorporate traditional African and tropical architectural principles into contemporary design solutions. Full details — site, programme, and deliverables — are provided in the brief, which will be available on this website when registration opens.",
+    a: "The competition challenges teams to incorporate traditional African and tropical architectural principles into contemporary design solutions. Full details — site, programme, and deliverables — are provided in the brief, which was published on this website when registration opened.",
   },
   {
     q: "How do I access the brief?",
-    a: "The brief will be published on this competition website when registration opens on April 15, 2026. All registered participants will also receive a direct link via email.",
+    a: "The brief was published on this competition website when registration opened on April 15, 2026, and all registered participants received a direct link via email.",
   },
   {
     q: "How will submissions be made?",
-    a: "All submissions are made digitally through the competition portal on this website. Registered teams will receive a unique submission code, which is required to upload their design work.",
+    a: "Submissions were made digitally through the competition portal on this website using a unique submission code issued to registered teams. The portal closed on July 31, 2026.",
   },
   {
     q: "Can architecture jurors assist students during the process?",
@@ -69,7 +77,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </h2>
           <p className="text-muted-foreground">
-            Everything you need to know before you register.
+            Everything you need to know about the competition and what comes next.
           </p>
         </motion.div>
 

@@ -10,33 +10,32 @@ const events = [
     date: "Apr 15, 2026",
     label: "Registration Opens",
     desc: "Official launch of Tropical Futures 2026. Brief goes live and the registration portal opens. Entry is free for all GOU students and graduates.",
-    status: "upcoming",
+    status: "past",
   },
   {
     date: "May 15, 2026",
     label: "Registration Closes",
-    desc: "Final deadline for new registrations. Registered teams gain access to the Q&A portal.",
-    status: "upcoming",
+    desc: "Final deadline for new registrations. Registration is now closed.",
+    status: "past",
   },
   {
     date: "Jul 31, 2026",
     label: "Submission Closes",
-    highlight: "23:59 WAT",
-    desc: "Final PDF submissions due. No extensions will be granted.",
-    status: "upcoming",
-    important: true,
+    desc: "Final PDF submissions were due. The submission portal is now closed.",
+    status: "past",
   },
   {
     date: "Aug 2026",
     label: "Jury Deliberations",
     desc: "International jury reviews all submissions and tabulates scores.",
-    status: "future",
+    status: "past",
   },
   {
-    date: "Nov / Dec 2026",
+    date: "Jan 29, 2027",
     label: "Winners Announcement, Exhibition & Symposium",
-    desc: "Winners announced, shortlisted work exhibited, and symposium held — all in one day during the Godfrey Okoye University convocation ceremony.",
-    status: "future",
+    highlight: "Rescheduled",
+    desc: "Originally planned for Nov / Dec 2026, now moved to January 29, 2027 due to technical reasons. Winners announced, shortlisted work exhibited, and symposium held — all in one day at Godfrey Okoye University.",
+    status: "upcoming",
     important: true,
   },
 ];
@@ -98,8 +97,9 @@ export default function Timeline() {
                       className={cn(
                         "p-4 rounded-xl border bg-card hover:shadow-md transition-all",
                         event.important
-                          ? "border-primary/40 bg-primary/5 shadow-sm"
-                          : "border-border"
+                          ? "border-primary/40 bg-primary/5 shadow-sm ring-2 ring-primary/20"
+                          : "border-border",
+                        event.status === "past" && "opacity-60"
                       )}
                       whileHover={{ scale: 1.02, transition: { duration: 0.15 } }}
                     >
@@ -112,7 +112,9 @@ export default function Timeline() {
                           </span>
                         )}
                       </div>
-                      <div className="font-bold text-foreground text-sm mb-1">{event.label}</div>
+                      <div className={cn("font-bold text-foreground text-sm mb-1", event.status === "past" && "line-through decoration-muted-foreground/50")}>
+                        {event.label}
+                      </div>
                       <div className="text-xs text-muted-foreground leading-relaxed">{event.desc}</div>
                     </motion.div>
                   </div>
@@ -127,7 +129,11 @@ export default function Timeline() {
                       {event.status === "past" ? (
                         <CheckCircle2 className="w-5 h-5 text-primary fill-primary" />
                       ) : event.important ? (
-                        <div className="w-5 h-5 rounded-full bg-primary ring-4 ring-primary/20" />
+                        <motion.div
+                          className="w-5 h-5 rounded-full bg-primary ring-4 ring-primary/20"
+                          animate={{ scale: [1, 1.2, 1] }}
+                          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                        />
                       ) : (
                         <Circle className="w-5 h-5 text-border fill-background" />
                       )}
@@ -142,7 +148,7 @@ export default function Timeline() {
           </div>
         </div>
 
-        {/* Free entry note */}
+        {/* Status note */}
         <motion.div
           className="mt-12 text-center p-6 rounded-2xl border border-primary/20 bg-primary/5 max-w-xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
@@ -150,11 +156,11 @@ export default function Timeline() {
           transition={{ delay: 1.2 }}
         >
           <Clock className="w-6 h-6 text-primary mx-auto mb-2" />
-          <p className="text-sm font-bold text-foreground mb-1">Free to Enter</p>
+          <p className="text-sm font-bold text-foreground mb-1">Next Up: January 29, 2027</p>
           <p className="text-sm text-muted-foreground">
-            No registration fee. Registration opens{" "}
-            <strong className="text-foreground">April 15</strong> and closes{" "}
-            <strong className="text-foreground">May 15</strong>. Registered participants gain access to the Q&A portal.
+            Registration and submissions are closed. Due to technical reasons, the winners
+            announcement, exhibition and symposium have been moved to{" "}
+            <strong className="text-foreground">Friday, January 29, 2027</strong>.
           </p>
         </motion.div>
       </div>
